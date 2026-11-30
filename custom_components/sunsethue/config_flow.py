@@ -58,9 +58,7 @@ from .models import Coordinates
 
 # Home Assistant migrated config flows from Voluptuous to Probatio. Use the
 # schema implementation of the installed HA version, not merely its availability.
-if TYPE_CHECKING:
-    import probatio as vol
-elif hasattr(data_entry_flow, "probatio"):
+if TYPE_CHECKING or hasattr(data_entry_flow, "probatio"):
     import probatio as vol
 else:
     import voluptuous as vol
