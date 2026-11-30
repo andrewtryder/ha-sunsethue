@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 from homeassistant.config_entries import SOURCE_REAUTH, SOURCE_RECONFIGURE
 from homeassistant.exceptions import ConfigEntryError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components import sunsethue
 from custom_components.sunsethue import async_migrate_entry, is_supported_home_assistant_version

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import date
 
+import probatio
 import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.helpers import config_validation as cv
-from voluptuous_serialize import convert
 
 from custom_components.sunsethue import config_flow
 from custom_components.sunsethue.config_flow import (
@@ -68,7 +68,7 @@ async def test_user_form_defaults_to_today(hass) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     suggested = _suggested_values(result["data_schema"])
     assert suggested[CONF_FORECAST_START_OFFSET] == "0"
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
 
 @pytest.mark.asyncio
@@ -206,7 +206,7 @@ async def test_options_rejects_window_beyond_horizon(hass, mock_config_entry, of
 @pytest.mark.asyncio
 async def test_options_integer_fields_suggest_strings(hass, mock_config_entry) -> None:
     """Stored integer options round-trip through string SelectSelectors."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
