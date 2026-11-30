@@ -6,12 +6,11 @@ import logging
 from collections.abc import Mapping, Sequence
 from datetime import datetime, timedelta
 from functools import lru_cache
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError, available_timezones
 
-import voluptuous as vol
-from homeassistant import config_entries
+from homeassistant import config_entries, data_entry_flow
 from homeassistant.config_entries import ConfigFlowResult, OptionsFlowWithReload
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import selector
@@ -56,6 +55,13 @@ from .const import (
     is_valid_forecast_window,
 )
 from .models import Coordinates
+
+# Home Assistant migrated config flows from Voluptuous to Probatio. Use the
+# schema implementation of the installed HA version, not merely its availability.
+if TYPE_CHECKING or hasattr(data_entry_flow, "probatio"):
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -6,7 +6,7 @@ from dataclasses import replace
 from datetime import date
 from types import SimpleNamespace
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.sunsethue.api import _parse_event_forecast
 from custom_components.sunsethue.const import (

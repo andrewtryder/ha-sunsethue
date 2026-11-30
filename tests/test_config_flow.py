@@ -5,12 +5,12 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from unittest.mock import AsyncMock
 
+import probatio
 import pytest
 from homeassistant.config_entries import SOURCE_REAUTH, SOURCE_RECONFIGURE, SOURCE_USER
 from homeassistant.data_entry_flow import InvalidData
 from homeassistant.helpers import config_validation as cv
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from voluptuous_serialize import convert
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.sunsethue import config_flow
 from custom_components.sunsethue.api import (
@@ -126,7 +126,7 @@ async def test_user_form_schema_is_frontend_serializable(hass) -> None:
     """The initial form schema can be converted for the frontend."""
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     assert result["type"] == "form"
-    serialized = convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    serialized = probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
     assert serialized
 
 
@@ -261,7 +261,7 @@ async def test_reconfigure_preserves_no_slash_saved_time_zone(hass, mock_config_
 async def test_all_config_flow_forms_are_frontend_serializable(hass, mock_config_entry) -> None:
     """Every form returned by SunsetHue can be serialized."""
     user_result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    convert(user_result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(user_result["data_schema"], custom_serializer=cv.custom_serializer)
 
     mock_config_entry.add_to_hass(hass)
 
@@ -269,16 +269,16 @@ async def test_all_config_flow_forms_are_frontend_serializable(hass, mock_config
         DOMAIN,
         context={"source": SOURCE_REAUTH, "entry_id": mock_config_entry.entry_id},
     )
-    convert(reauth_result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(reauth_result["data_schema"], custom_serializer=cv.custom_serializer)
 
     reconfigure_result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={"source": SOURCE_RECONFIGURE, "entry_id": mock_config_entry.entry_id},
     )
-    convert(reconfigure_result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(reconfigure_result["data_schema"], custom_serializer=cv.custom_serializer)
 
     options_result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
-    convert(options_result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(options_result["data_schema"], custom_serializer=cv.custom_serializer)
 
 
 @pytest.mark.asyncio
@@ -296,7 +296,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         },
     )
     assert result["errors"] == {"base": "invalid_coordinates"}
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
     aioclient_mock.get(f"{API_BASE_URL}/event", status=401)
     result = await hass.config_entries.flow.async_configure(
@@ -310,7 +310,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         },
     )
     assert result["errors"] == {"base": "invalid_auth"}
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(f"{API_BASE_URL}/event", status=503)
@@ -325,7 +325,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         },
     )
     assert result["errors"] == {"base": "cannot_connect"}
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(f"{API_BASE_URL}/event", status=429, headers={"Retry-After": "30"})
@@ -340,7 +340,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         },
     )
     assert result["errors"] == {"base": "rate_limited"}
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
     mock_config_entry.add_to_hass(hass)
     reauth = await hass.config_entries.flow.async_init(
@@ -350,7 +350,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
     aioclient_mock.get(f"{API_BASE_URL}/event", status=401)
     reauth = await hass.config_entries.flow.async_configure(reauth["flow_id"], {"api_key": "bad-key"})
     assert reauth["errors"] == {"base": "invalid_auth"}
-    convert(reauth["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(reauth["data_schema"], custom_serializer=cv.custom_serializer)
 
     reconfigure = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": mock_config_entry.entry_id}
@@ -362,7 +362,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         {"location_name": "Office", "latitude": 41, "longitude": -74, "time_zone": "UTC"},
     )
     assert reconfigure["errors"] == {"base": "cannot_connect"}
-    convert(reconfigure["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(reconfigure["data_schema"], custom_serializer=cv.custom_serializer)
 
     options = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
     options = await hass.config_entries.options.async_configure(
@@ -377,7 +377,7 @@ async def test_error_forms_remain_frontend_serializable(hass, mock_config_entry,
         },
     )
     assert options["errors"] == {"base": "no_events_selected"}
-    convert(options["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(options["data_schema"], custom_serializer=cv.custom_serializer)
 
 
 @pytest.mark.asyncio
@@ -652,7 +652,7 @@ async def test_reconfigure_keeps_form_for_invalid_time_zone(hass, mock_config_en
             result["flow_id"],
             {"location_name": "Office", "latitude": 41, "longitude": -74, "time_zone": "Not/AZone"},
         )
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
 
 
 @pytest.mark.asyncio
@@ -692,7 +692,7 @@ async def test_reconfigure_recovers_after_connection_error(hass, mock_config_ent
     )
     assert result["type"] == "form"
     assert result["errors"] == {"base": "cannot_connect"}
-    convert(result["data_schema"], custom_serializer=cv.custom_serializer)
+    probatio.to_field_list(result["data_schema"], custom_serializer=cv.custom_serializer)
     aioclient_mock.clear_requests()
     aioclient_mock.get(f"{API_BASE_URL}/event", status=200, json=event_full)
     result = await hass.config_entries.flow.async_configure(

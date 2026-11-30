@@ -37,9 +37,11 @@ than lint-only checks. Commits fail below **96%** branch-aware coverage.
 ## Continuous integration
 
 GitHub Actions validate HACS, Hassfest, linting, GitHub Actions workflow syntax,
-source-layout distribution, and tests against the minimum supported and current
-stable Home Assistant releases. CI repeats the same coverage-enforced suite used
-locally.
+source-layout distribution, and tests against the locked and latest stable Home
+Assistant releases. The locked test environment uses the official matching
+`pytest-homeassistant` package. The integration's runtime minimum version is
+unchanged; CI does not currently install that older release. CI repeats the same
+coverage-enforced suite used locally.
 
 ## Commits
 

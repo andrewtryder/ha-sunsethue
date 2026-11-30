@@ -7,12 +7,11 @@ license = {text = "MIT"}
 
 [dependency-groups]
 dev = [
-    "homeassistant==2026.8.3",
+    "homeassistant==2026.11.3",
     "mypy==2.4.1",
     "pre-commit==4.7.0",
-    "pytest==9.0.3",
     "pytest-cov==7.1.0",
-    "pytest-homeassistant-custom-component==0.13.357",
+    "pytest-homeassistant==2026.11.3",
     "ruff==0.17.6",
 ]
 
@@ -38,6 +37,8 @@ indent-style = "space"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 addopts = [
+    "-p",
+    "no:respx",
     "--strict-markers",
     "--disable-socket",
     "--allow-unix-socket",

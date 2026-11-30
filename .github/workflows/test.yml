@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        homeassistant: ["2026.3.4", "latest"]
+        homeassistant: ["locked", "latest"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +30,7 @@ jobs:
         if: matrix.homeassistant == 'latest'
         run: >-
           uv pip install --python .venv/bin/python --upgrade homeassistant
-          pytest-homeassistant-custom-component pytest-cov
+          pytest-homeassistant pytest-cov
       - name: Run tests with branch coverage
         run: .venv/bin/python -m pytest
       - name: Enforce statement coverage

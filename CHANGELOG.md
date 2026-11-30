@@ -8,6 +8,7 @@ Release Please from Conventional Commits.
 
 ### Bug Fixes
 
+* update Home Assistant test dependencies to resolve known security vulnerabilities and support new Probatio configuration schemas ([daadafd](https://github.com/andrewtryder/ha-sunsethue/commit/daadafddd1aae80f0eefb980c4c7338108cec130))
 * **ci:** update CodeQL actions together and group future updates ([07dc07c](https://github.com/andrewtryder/ha-sunsethue/commit/07dc07cf4972ffb80588b88ac1b3964ec0cadbed))
 * **ci:** update CodeQL actions together and group future updates ([81878be](https://github.com/andrewtryder/ha-sunsethue/commit/81878be7fe10d4317d7df8a7a454758390e61a30))
 
