@@ -206,7 +206,7 @@ async def test_options_rejects_window_beyond_horizon(hass, mock_config_entry, of
 @pytest.mark.asyncio
 async def test_options_integer_fields_suggest_strings(hass, mock_config_entry) -> None:
     """Stored integer options round-trip through string SelectSelectors."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
