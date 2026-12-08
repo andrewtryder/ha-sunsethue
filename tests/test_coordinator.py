@@ -235,7 +235,9 @@ def test_device_info_and_midnight_callback_cleanup(hass, mock_config_entry, monk
     coordinator.async_schedule_midnight_refresh()
     coordinator.async_cancel_midnight_refresh()
     assert cancelled
-    assert coordinator.device_info["identifiers"] == {("sunsethue", mock_config_entry.entry_id)}
+    device_info = coordinator.device_info
+    identifiers = device_info.identifiers if hasattr(device_info, "identifiers") else device_info["identifiers"]
+    assert identifiers == {("sunsethue", mock_config_entry.entry_id)}
 
 
 @pytest.mark.asyncio
