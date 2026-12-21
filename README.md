@@ -68,3 +68,5 @@ Forecasts are estimates and depend on the service's available model data. The AP
 ## Support and license
 
 Report defects on [GitHub](https://github.com/andrewtryder/ha-sunsethue/issues). This is an unofficial community integration and is not supported by Home Assistant or SunsetHue. See the [license](LICENSE).
+
+If this integration is useful to you, you can support its development on [GitHub Sponsors](https://github.com/sponsors/andrewtryder) or [Ko-fi](https://ko-fi.com/andrewtryder).
