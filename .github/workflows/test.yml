@@ -31,6 +31,13 @@ jobs:
         run: >-
           uv pip install --python .venv/bin/python --upgrade homeassistant
           pytest-homeassistant pytest-cov
+      - name: Match the installed Home Assistant Bluetooth requirement
+        if: matrix.homeassistant == 'latest'
+        run: |
+          # Use the Bluetooth API expected by this version of pytest-homeassistant.
+          manifest=(.venv/lib/python*/site-packages/homeassistant/components/bluetooth/manifest.json)
+          bluetooth=$(jq -er '.requirements[] | select(startswith("habluetooth=="))' "${manifest[0]}")
+          uv pip install --python .venv/bin/python "$bluetooth"
       - name: Run tests with branch coverage
         run: .venv/bin/python -m pytest
       - name: Enforce statement coverage
