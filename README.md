@@ -6,6 +6,7 @@ See sunrise and sunset quality forecasts in Home Assistant, including event time
 
 [![Latest release](https://img.shields.io/github/v/release/andrewtryder/ha-sunsethue?style=flat-square)](https://github.com/andrewtryder/ha-sunsethue/releases/latest)
 [![Tests on main](https://img.shields.io/github/actions/workflow/status/andrewtryder/ha-sunsethue/test.yml?branch=main&style=flat-square&label=tests)](https://github.com/andrewtryder/ha-sunsethue/actions/workflows/test.yml)
+[![HA compatibility on main](https://github.com/andrewtryder/ha-sunsethue/actions/workflows/ha-smoketest.yml/badge.svg?branch=main&event=push)](https://github.com/andrewtryder/ha-sunsethue/actions/workflows/ha-smoketest.yml)
 [![License](https://img.shields.io/github/license/andrewtryder/ha-sunsethue?style=flat-square)](LICENSE)
 [![HACS custom integration](https://img.shields.io/badge/HACS-Custom-orange?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=andrewtryder&repository=ha-sunsethue&category=integration)
 
