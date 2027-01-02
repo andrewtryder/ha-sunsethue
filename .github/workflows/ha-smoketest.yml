@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: andrewtryder/ha-smoketest@1d8cfb8123d8e5da9ab536371a3c88b7d0523294 # v0.6.0
+      - uses: andrewtryder/ha-smoketest@6ca59ff20a18f1f3cfd8a91c30d3b11dccad2546 # v0.7.0
         with:
           domain: "sunsethue"
           ha: ${{ matrix.ha }}
